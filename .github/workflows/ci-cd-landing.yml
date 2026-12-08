@@ -1,0 +1,53 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: Python application landing page
+
+on:
+  push:
+    branches: [ "main" ]
+
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    #levanta la maquina virtual
+    runs-on: ubuntu-latest
+
+    steps:
+    #checkout del codigo
+    - uses: actions/checkout@v4
+    #configura python
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.10"
+    #instala dependencias
+    - name: Install dependencies
+      run: |
+        - name: Instalar las dependencias
+        run: pip install -r requirements.txt
+    #lint con flake8
+    
+    #test con pytest
+
+
+    - name: Test with pytest
+      run: |
+        pytest
+
+  # 4. Contruir la imagen de docker
+    - name: Construir la imagen
+      run: docker build -t ghcr.io/josephcss/cd-ci-joseph:1.0.0 . 
+    
+  # 5. Login a github - se debe tener lista la variable o secret GHCR_PATH 
+    - name: Login a GHCR
+      run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+    
+   # 6. Subir la imagen a GHCR
+   
+    - name: Subir la imagen a GHCR
+      run: docker push ghcr.io/josephcss/cd-ci-joseph:1.0.0
