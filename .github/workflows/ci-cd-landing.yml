@@ -38,3 +38,12 @@ jobs:
     - name: Subir imagen a GHCR
       run: docker push ghcr.io/josephcss/cd-ci-joseph:latest
 
+    # 7. Probar conexion SSH con el VPS
+    - name: Probar conexion SSH
+      uses: appleboy/ssh-action@v1.0.0
+      with:
+        host: ${{ secrets.VPS_HOST }}
+        username: ${{ secrets.VPS_USER }}
+        password: ${{ secrets.VPS_PASSWORD }}
+        port: ${{ secrets.VPS_PORT }}
+        script: echo "Conexion exitosa"
