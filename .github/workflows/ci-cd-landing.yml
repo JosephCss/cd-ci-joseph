@@ -49,12 +49,13 @@ jobs:
         script: echo "Conexion exitosa"
 
 
-    # 7. Probar conexion SSH con el VPS
-    - name: Probar conexion SSH
+    # 8. Copiar archivos de despliegue al VPS
+    - name: Copiar archivos al VPS
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.VPS_HOST }}
         username: ${{ secrets.VPS_USER }}
         password: ${{ secrets.VPS_PASSWORD }}
-        source : "Dockerfile,stack.yml" 
-        target: "/home/${{secrets.VPS_USER}}/desplegar"
+        port: ${{ secrets.VPS_PORT }}
+        source: "Dockerfile,stack.yml"
+        target: "/home/${{ secrets.VPS_USER }}/desplegar"
