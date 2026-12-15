@@ -63,8 +63,6 @@ jobs:
     # 9. Desplegar stack en el VPS
     - name: Desplegando servicios
       uses: appleboy/ssh-action@v1.0.0
-      env:
-        GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
       with:
         host: ${{ secrets.VPS_HOST }}
         username: ${{ secrets.VPS_USER }}
@@ -72,7 +70,6 @@ jobs:
         port: ${{ secrets.VPS_PORT }}
         script: |
           cd ~/desplegar
-          echo "$GHCR_TOKEN" | docker login ghcr.io -u josephcss --password-stdin
           docker pull ghcr.io/josephcss/cd-ci-joseph:latest
           docker stack deploy -c stack.yml cuartob
-          docker service ls 
+          docker service ls
